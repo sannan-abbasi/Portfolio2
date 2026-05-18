@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sannan Abbasi | Elite Frontend Overlord</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root {
+            --bg-deep: #020104;
+            --purple-prime: #7c3aed;
+            --purple-glow: rgba(124, 58, 237, 0.3);
+            --laser-core: #f5f3ff;
+            --decepticon-red: #ef4444;
+            --autobot-gold: #f59e0b;
+            --panel-glass: rgba(10, 6, 18, 0.75);
+            --border-neon: rgba(124, 58, 237, 0.2);
+            
+            --font-cyber: 'Orbitron', sans-serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #f5f3ff;
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND MATRIX CANVAS --- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.03) 1.5px, transparent 1.5px), 
+                linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1.5px, transparent 1.5px);
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Custom Neon Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #1e1b4b; border-radius: 10px; border: 1px solid var(--purple-prime); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--laser-core); box-shadow: 0 0 10px var(--purple-prime); }
+
+        /* ================= CELESTIAL DARK PURPLE SKY LASER ================= */
+        .sky-laser-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .sky-breach-portal {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(245, 243, 255, 0.6) 0%, var(--purple-prime) 60%, transparent 100%);
+            filter: blur(15px);
+            animation: breachEnergy 2s ease-in-out infinite alternate;
+        }
+
+        .main-laser-beam {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            width: 16px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--laser-core) 0%, var(--purple-prime) 30%, transparent 100%);
+            box-shadow: 0 0 40px 15px rgba(124, 58, 237, 0.7), 0 0 70px 30px rgba(124, 58, 237, 0.4);
+            filter: blur(1px);
+            transform-origin: top center;
+            animation: laserSweep 6s ease-in-out infinite alternate;
+        }
+
+        /* ================= NAVIGATION DECK ================= */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 6rem;
+        }
+
+        .brand-logo {
+            font-family: var(--font-cyber);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 0.3em;
+            color: #ffffff;
+            text-shadow: 0 0 15px var(--purple-prime);
+            text-decoration: none;
+        }
+
+        .sys-status {
+            font-family: var(--font-cyber);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            border: 1px solid var(--purple-prime);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            background: rgba(124, 58, 237, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGlow 1s infinite alternate;
+        }
+
+        /* ================= HERO TEXT STAGE ================= */
+        .hero-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 8rem auto;
+        }
+
+        .hero-tag {
+            font-family: var(--font-cyber);
+            font-size: 0.85rem;
+            color: var(--purple-prime);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-cyber);
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, #ffffff, #c084fc, var(--purple-prime));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #c084fc;
+            line-height: 1.6;
+        }
+
+        /* ================= INTERACTIVE CHARACTER ENGINE ================= */
+        .section-vault-title {
+            font-family: var(--font-cyber);
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 8rem;
+            margin-bottom: 4rem;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .section-vault-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--purple-prime);
+            box-shadow: 0 0 10px var(--purple-prime);
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .char-card {
+            background: var(--panel-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* HUD Target Tracking Reticle Overlays */
+        .hud-bracket {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid transparent;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .top-left { top: 15px; left: 15px; border-top-color: var(--purple-prime); border-left-color: var(--purple-prime); }
+        .top-right { top: 15px; right: 15px; border-top-color: var(--purple-prime); border-right-color: var(--purple-prime); }
+        .bottom-left { bottom: 15px; left: 15px; border-bottom-color: var(--purple-prime); border-left-color: var(--purple-prime); }
+        .bottom-right { bottom: 15px; right: 15px; border-bottom-color: var(--purple-prime); border-right-color: var(--purple-prime); }
+
+        .avatar-frame {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: floatMech 4s ease-in-out infinite alternate;
+        }
+
+        .char-faction {
+            font-family: var(--font-cyber);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .char-name {
+            font-family: var(--font-cyber);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .char-spec {
+            font-size: 0.9rem;
+            color: #a78bfa;
+            text-align: center;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* --- FACTION VARIANT SCHEMES --- */
+        .prime-card .char-faction { background: rgba(29, 78, 216, 0.2); color: #60a5fa; border: 1px solid rgba(29, 78, 216, 0.4); }
+        .prime-card:hover { border-color: #3b82f6; box-shadow: 0 0 40px rgba(59, 130, 246, 0.25); }
+        
+        .megatron-card .char-faction { background: rgba(220, 38, 38, 0.15); color: var(--decepticon-red); border: 1px solid rgba(220, 38, 38, 0.3); }
+        .megatron-card:hover { border-color: var(--decepticon-red); box-shadow: 0 0 40px rgba(239, 68, 68, 0.25); }
+        .megatron-card .avatar-frame { animation-delay: -1.3s; }
+
+        .bee-card .char-faction { background: rgba(245, 158, 11, 0.15); color: var(--autobot-gold); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .bee-card:hover { border-color: var(--autobot-gold); box-shadow: 0 0 40px rgba(245, 158, 11, 0.25); }
+        .bee-card .avatar-frame { animation-delay: -2.6s; }
+
+        /* ================= EYE LASER ACTION OVERRIDE ================= */
+        .mecha-eyes {
+            position: absolute;
+            top: 55px;
+            width: 70px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .optic-node {
+            width: 14px;
+            height: 4px;
+            background: #22d3ee;
+            box-shadow: 0 0 10px #22d3ee;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .optic-node::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 0px;
+            top: 2px;
+            background: linear-gradient(to bottom, #ffffff, var(--purple-prime), transparent);
+            box-shadow: 0 0 15px 4px var(--purple-prime);
+            opacity: 0;
+            pointer-events: none;
+            transform-origin: top center;
+            transition: opacity 0.2s ease;
+        }
+
+        /* ================= GLOBAL CARD HOVER STATES ================= */
+        .char-card:hover .hud-bracket { opacity: 1; width: 25px; height: 25px; }
+        .prime-card:hover .hud-bracket { border-color: #3b82f6; }
+        .megatron-card:hover .hud-bracket { border-color: var(--decepticon-red); }
+        .bee-card:hover .hud-bracket { border-color: var(--autobot-gold); }
+
+        .char-card:hover .optic-node { background: var(--decepticon-red); box-shadow: 0 0 15px var(--decepticon-red); height: 5px; }
+        .char-card:hover .optic-node::after { opacity: 1; height: 600px; }
+
+        .mech-svg { width: 100%; height: 100%; transition: transform 0.3s ease; }
+        .char-card:hover .mech-svg { transform: scale(1.05); }
+
+        /* ================= HIGHLY ANIMATED PROJECTS & CASE STUDIES ================= */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .showcase-card {
+            background: var(--panel-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .showcase-display {
+            background: #07030d;
+            height: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-neon);
+            overflow: hidden;
+        }
+
+        /* Dynamic laser scanning line inside projects display */
+        .showcase-display::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--laser-core);
+            box-shadow: 0 0 15px 3px var(--purple-prime);
+            animation: scannerMotion 4s linear infinite;
+            z-index: 3;
+        }
+
+        .showcase-display i {
+            font-size: 4.5rem;
+            color: #1a0f30;
+            transition: all 0.4s ease;
+            z-index: 2;
+        }
+
+        .showcase-card:hover .showcase-display i {
+            color: var(--laser-core);
+            transform: scale(1.15) rotate(5deg);
+            filter: drop-shadow(0 0 15px var(--purple-prime));
+        }
+
+        .showcase-content {
+            padding: 2.5rem;
+        }
+
+        .showcase-title {
+            font-family: var(--font-cyber);
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .showcase-desc {
+            font-size: 0.95rem;
+            color: #c084fc;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .showcase-metrics {
+            display: flex;
+            gap: 1.5rem;
+            border-top: 1px dashed rgba(124, 58, 237, 0.2);
+            padding-top: 1.5rem;
+        }
+
+        .metric-node {
+            font-family: var(--font-cyber);
+            font-size: 0.75rem;
+            color: var(--laser-core);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .showcase-card:hover {
+            border-color: var(--purple-prime);
+            box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.4);
+            transform: translateY(-6px);
+        }
+
+        /* ================= PREMIUM SECURE COMMS PORTAL (CONTACT) ================= */
+        .comms-container {
+            max-width: 700px;
+            margin: 0 auto 6rem auto;
+            background: var(--panel-glass);
+            border: 1px solid var(--border-neon);
+            padding: 4rem;
+            border-radius: 16px;
+            backdrop-filter: blur(25px);
+            position: relative;
+        }
+
+        .comms-container::before {
+            content: 'SECURE LINK';
+            position: absolute;
+            top: -12px;
+            left: 30px;
+            background: #110724;
+            border: 1px solid var(--purple-prime);
+            font-family: var(--font-cyber);
+            font-size: 0.65rem;
+            color: var(--laser-core);
+            padding: 0.3rem 1rem;
+            letter-spacing: 0.2em;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(5, 2, 12, 0.8);
+            border: 1px solid var(--border-neon);
+            padding: 1.2rem;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--laser-core);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 1.2rem;
+            top: 1.2rem;
+            font-family: var(--font-cyber);
+            font-size: 0.8rem;
+            color: #6b21a8;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -0.7rem;
+            left: 0.8rem;
+            font-size: 0.7rem;
+            color: var(--laser-core);
+            background: #0b0518;
+            padding: 0 0.5rem;
+            border-left: 1px solid var(--purple-prime);
+            border-right: 1px solid var(--purple-prime);
+        }
+
+        .transmit-btn {
+            width: 100%;
+            font-family: var(--font-cyber);
+            padding: 1.4rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #000000;
+            background: var(--laser-core);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(245, 243, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .transmit-btn:hover {
+            background: #ffffff;
+            box-shadow: 0 0 35px rgba(124, 58, 237, 0.6);
+            transform: scale(1.01);
+        }
+
+        /* ================= KEYFRAME SYSTEMS ================= */
+        @keyframes laserSweep {
+            0% { transform: rotate(-4deg) translateX(-48%); }
+            100% { transform: rotate(4deg) translateX(-52%); }
+        }
+        @keyframes breachEnergy {
+            0% { opacity: 0.6; scale: 0.95; }
+            100% { opacity: 1; scale: 1.05; }
+        }
+        @keyframes pulseGlow {
+            0% { opacity: 0.5; box-shadow: 0 0 4px #10b981; }
+            100% { opacity: 1; box-shadow: 0 0 14px #10b981; }
+        }
+        @keyframes floatMech {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-12px) rotate(1.5deg); }
+        }
+        @keyframes scannerMotion {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        @media (max-width: 950px) {
+            .character-grid, .showcase-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+            .comms-container { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sky-laser-container">
+        <div class="sky-breach-portal"></div>
+        <div class="main-laser-beam"></div>
+    </div>
+
+    <div class="wrapper">
+        
+        <header>
+            <a href="#" class="brand-logo">SANNAN</a>
+            <div class="sys-status">
+                <span class="status-pulse"></span> MAIN-FRAME CORE ONLINE
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-tag">Designation: Elite Architecture</div>
+            <h1 class="hero-title">Interface Engineering <span>Transformed.</span></h1>
+            <p class="hero-desc">
+                Merging cinematic frontend design and deep automation layers. Explore the modules below to review tactical case studies and project parameters.
+            </p>
+        </section>
+
+        <main>
+            <h2 class="section-vault-title">// SELECT MODULE INTERFACE //</h2>
+            
+            <div class="character-grid">
+                <div class="char-card prime-card">
+                    <div class="hud-bracket top-left"></div>
+                    <div class="hud-bracket top-right"></div>
+                    <div class="hud-bracket bottom-left"></div>
+                    <div class="hud-bracket bottom-right"></div>
+                    
+                    <div class="avatar-frame">
+                        <div class="mecha-eyes">
+                            <div class="optic-node"></div>
+                            <div class="optic-node"></div>
+                        </div>
+                        <svg class="mech-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,10 38,35 62,35" stroke="#3b82f6" stroke-width="2"/>
+                            <polygon points="38,35 20,55 35,75 50,90 65,75 80,55 62,35" stroke="#2563eb" stroke-width="2"/>
+                            <line x1="50" y1="35" x2="50" y2="90" stroke="#60a5fa" stroke-width="1.5"/>
+                            <line x1="30" y1="65" x2="70" y2="65" stroke="#3b82f6" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="char-faction">Autobot Leader</div>
+                    <h3 class="char-name">Optimus Prime</h3>
+                    <p class="char-spec">Orchestrating primary UI architecture pipelines, state tracking matrix networks, and component system commands.</p>
+                </div>
+
+                <div class="char-card megatron-card">
+                    <div class="hud-bracket top-left"></div>
+                    <div class="hud-bracket top-right"></div>
+                    <div class="hud-bracket bottom-left"></div>
+                    <div class="hud-bracket bottom-right"></div>
+                    
+                    <div class="avatar-frame">
+                        <div class="mecha-eyes">
+                            <div class="optic-node"></div>
+                            <div class="optic-node"></div>
+                        </div>
+                        <svg class="mech-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,8 15,30 20,70 50,94 80,70 85,30" stroke="#ef4444" stroke-width="2"/>
+                            <polygon points="50,25 32,45 50,75 68,45" stroke="#991b1b" stroke-width="1.5"/>
+                            <line x1="15" y1="30" x2="85" y2="30" stroke="#dc2626" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="char-faction">Decepticon Tyrant</div>
+                    <h3 class="char-name">Megatron</h3>
+                    <p class="char-spec">Deploying destructive automation array routines, server node overrides, and hyper-scalable asset execution blocks.</p>
+                </div>
+
+                <div class="char-card bee-card">
+                    <div class="hud-bracket top-left"></div>
+                    <div class="hud-bracket top-right"></div>
+                    <div class="hud-bracket bottom-left"></div>
+                    <div class="hud-bracket bottom-right"></div>
+                    
+                    <div class="avatar-frame">
+                        <div class="mecha-eyes">
+                            <div class="optic-node"></div>
+                            <div class="optic-node"></div>
+                        </div>
+                        <svg class="mech-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,12 22,50 50,88 78,50" stroke="#f59e0b" stroke-width="2"/>
+                            <polygon points="50,28 35,50 50,72 65,50" stroke="#d97706" stroke-width="1.5"/>
+                            <line x1="22" y1="50" x2="78" y2="50" stroke="#fbbf24" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="char-faction">Autobot Scout</div>
+                    <h3 class="char-name">Bumblebee</h3>
+                    <p class="char-spec">Executing swift tracking logic, responsive motion vectors, and adaptive mobile alignment frameworks smoothly.</p>
+                </div>
+            </div>
+        </main>
+
+        <section id="showcase">
+            <h2 class="section-vault-title">// MISSION LOGS & CASE STUDIES //</h2>
+            
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-display">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="showcase-content">
+                        <h3 class="showcase-title">Project Energon Nexus</h3>
+                        <p class="showcase-desc">
+                            An architectural case study on optimizing asynchronous state handling over high-frequency distributed nodes. Implemented real-time telemetry streaming using reactive WebSockets alongside a hardened CSS glass-panel design pattern.
+                        </p>
+                        <div class="showcase-metrics">
+                            <span class="metric-node">React / Next.js</span>
+                            <span class="metric-node">WebSockets</span>
+                            <span class="metric-node">+140% Performance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-display">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <div class="showcase-content">
+                        <h3 class="showcase-title">AllSpark Vector Engine</h3>
+                        <p class="showcase-desc">
+                            A deep dive into declarative DOM animation performance. Built a high-rendering hardware-accelerated asset layout designed to handle massive interaction matrices smoothly without computational rendering bottlenecks.
+                        </p>
+                        <div class="showcase-metrics">
+                            <span class="metric-node">HTML5 Canvas</span>
+                            <span class="metric-node">GSAP Core</span>
+                            <span class="metric-node">60 FPS Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comms">
+            <h2 class="section-vault-title">// OPEN COMMS LINK //</h2>
+            
+            <div class="comms-container">
+                <form action="#" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <input type="text" id="node-id" placeholder=" " required autocomplete="off">
+                        <label for="node-id">Identity / Code-Sign</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="frequency" placeholder=" " required autocomplete="off">
+                        <label for="frequency">Return Frequency (Email)</label>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="transmission" rows="4" placeholder=" " required></textarea>
+                        <label for="transmission">Transmission Block Payload</label>
+                    </div>
+
+                    <button type="submit" class="transmit-btn">Broadcast to Frame Mainframe</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
